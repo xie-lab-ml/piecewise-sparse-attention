@@ -50,6 +50,7 @@ Note: Our kernels are currently primarily optimized for the NVIDIA Hopper archit
 ## 🎮 Quick Start
 ### Text-to-Image Generation
 ```diff
+import torch
 from diffusers import AutoPipelineForText2Image
 + from piecewise_attn import piecewise_sparse_attention
 + from piecewise_attn.models import FluxAttnProcessor, set_processor
@@ -61,7 +62,7 @@ pipeline = AutoPipelineForText2Image.from_pretrained(
 + pipeline = set_processor(pipeline, piecewise_sparse_attention, density=0.15)
 
 prompt = "A portrait of a human growing colorful flowers from her hair. Hyperrealistic oil painting. Intricate details."
-image = pipe(
+image = pipeline(
     prompt,
     height=1024,
     width=1024,
